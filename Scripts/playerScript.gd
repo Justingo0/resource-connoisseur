@@ -78,13 +78,8 @@ func give_action(assignment, interacting_object):
 
 
 func _on_mine_time_timeout() -> void:
-	print(main_core)
 	if not main_core: return
-	print("Hello")
 	if action_object.is_in_group("Ore"):
-		if not (action_object.type.name in main_core.inventory.keys()):
-			main_core.inventory[action_object.type.name] = 0
-		main_core.inventory[action_object.type.name] += 1
 		var new_vfx = vfx_ore.instantiate()
 		new_vfx.itemType = action_object.type.name
 		get_tree().current_scene.add_child(new_vfx)
@@ -92,4 +87,8 @@ func _on_mine_time_timeout() -> void:
 		var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 		tween.tween_property(new_vfx, "position", Vector2(0,0), 0.3)
 		tween.finished.connect(func():
-			new_vfx.queue_free())
+			new_vfx.queue_free()
+			if not (action_object.type.name in main_core.inventory.keys()):
+				main_core.inventory[action_object.type.name] = 0
+			main_core.inventory[action_object.type.name] += 1
+			main_core.inventory = main_core.inventory)
