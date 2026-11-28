@@ -73,10 +73,12 @@
 [ext_resource type="Script" uid="uid://crpu44nvursjn" path="res://Scripts/UserInterface/lose_screen.gd" id="65_eo1vj"]
 [ext_resource type="Script" uid="uid://ha2rx2onk0gv" path="res://Scripts/UserInterface/win_screen.gd" id="72_0frks"]
 [ext_resource type="Script" uid="uid://cqg3pnpmiwf5x" path="res://Scripts/UserInterface/selection_panel.gd" id="72_7uu0d"]
-[ext_resource type="Script" uid="uid://b2l7nlngac45g" path="res://Scripts/USeRiNteRfaCe/coreInventory.gd" id="72_l5rai"]
+[ext_resource type="Script" uid="uid://b2l7nlngac45g" path="res://Scripts/UserInterface/coreInventory.gd" id="72_l5rai"]
 [ext_resource type="Script" uid="uid://p01i53cdgrbq" path="res://Scripts/UserInterface/map_button.gd" id="73_57h2s"]
+[ext_resource type="Texture2D" uid="uid://jnahkoccb1fj" path="res://Assets/UI/TabsIcons/Arrow.png" id="73_liuvp"]
 [ext_resource type="Texture2D" uid="uid://b70tktqcn5fwj" path="res://Assets/UI/TabsIcons/Map.png" id="73_sl55x"]
 [ext_resource type="Script" uid="uid://h81f00n53soy" path="res://Scripts/UserInterface/return_to_level.gd" id="75_g5vdn"]
+[ext_resource type="AudioStream" uid="uid://cv2fol25lnc00" path="res://Assets/Sounds/CoreDestroyed.mp3" id="78_m26fi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlj0r"]
 bg_color = Color(0.14901961, 0.14901961, 0.14901961, 0.43137255)
@@ -2981,16 +2983,54 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1127.0
+offset_left = -1152.0
 offset_top = -75.0
 offset_right = -883.0
-offset_bottom = -25.0
+offset_bottom = -1.0
 grow_horizontal = 0
 grow_vertical = 0
-offset_transform_position = Vector2(0, -216)
+offset_transform_enabled = true
+offset_transform_visual_only = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nlj0r")
 script = ExtResource("72_l5rai")
+
+[node name="Toggle" type="Button" parent="CoreDisplay" unique_id=1586322776]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -239.08334
+offset_top = -121.0
+offset_right = -203.0
+offset_bottom = -99.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_nlj0r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nlj0r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nlj0r")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_nlj0r")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nlj0r")
+theme_override_styles/focus = SubResource("StyleBoxFlat_nlj0r")
+
+[node name="TextureRect" type="TextureRect" parent="CoreDisplay/Toggle" unique_id=2066161039]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("73_liuvp")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Name" type="Label" parent="CoreDisplay" unique_id=1757059840]
 layout_mode = 1
@@ -3008,14 +3048,12 @@ horizontal_alignment = 1
 
 [node name="Inventory" type="HBoxContainer" parent="CoreDisplay" unique_id=1996073689]
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 5.0
-offset_top = -3.0
-offset_right = -55.0
-offset_bottom = 21.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 21.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -3397,11 +3435,13 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lq6r3")
 text = "return to menu"
 
 [node name="soundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=12913589]
+stream = ExtResource("78_m26fi")
 
 [connection signal="send_announcement" from="." to="." method="_on_send_announcement"]
 [connection signal="pressed" from="WaveContainer/waveTimer/skipWaveButton" to="." method="_on_skip_wave_button_pressed"]
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="timeout" from="Annoucement/HideTimer" to="." method="_on_hide_timer_timeout"]
+[connection signal="pressed" from="CoreDisplay/Toggle" to="CoreDisplay" method="_on_toggle_pressed"]
 [connection signal="pressed" from="LoseScreen/TryAgain" to="LoseScreen" method="_on_try_again_pressed"]
 [connection signal="pressed" from="LoseScreen/MainMenu" to="LoseScreen" method="_on_main_menu_pressed"]
 [connection signal="pressed" from="WinScreen/Continue" to="WinScreen" method="_on_continue_pressed"]
