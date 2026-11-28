@@ -45,6 +45,16 @@ func _ready() -> void:
 	
 	max_destroy_time = type.destroy_time
 	
+	if not type.firepoints.is_empty():
+		for point in type.firepoints:
+			var firepoint = Marker2D.new()
+			firepoint.position = point
+			turretTop.add_child(firepoint)
+	else:
+		var firepoint = Marker2D.new()
+		firepoint.position = Vector2.ZERO
+		turretTop.add_child(firepoint)
+	
 	$CollisionShape2D.scale *= type.size
 	$turretBase.scale *= type.size
 	$turretTop.scale *= type.size
@@ -99,10 +109,13 @@ func shoot():
 	if !inventory.keys().is_empty():
 		if inventory[inventory.keys()[0]] >= inputItem.values()[0]:
 			inventory[inventory.keys()[0]] = inventory[inventory.keys()[0]] - inputItem.values()[0]
+			if inventory[inventory.keys()[0]] <= 0:
+				inventory.erase(inventory.keys()[0])
 		else:
 			return
 	else:
 		return
+	var firepoint_interval = 0
 	while shotCount > 0:
 		reloadTimer = 0
 		if !type.shotgun:
@@ -118,7 +131,8 @@ func shoot():
 		shoot_tween.tween_property(turretTop, "position", Vector2(-32,-32) if type.size == 2 else Vector2.ZERO, 1)
 		
 		var bulletClone = bullet.instantiate()
-		bulletClone.position = global_position
+		bulletClone.position = turretTop.get_child(firepoint_interval%turretTop.get_child_count()).global_position
+		firepoint_interval += 1
 		bulletClone.rotation = turretTop.rotation - 1.571 + deg_to_rad(randf_range(-type.spread, type.spread))
 		bulletClone.projectileLifetime = type.projectileLifetime
 		bulletClone.damage = type.damage

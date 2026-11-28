@@ -14,6 +14,7 @@ class_name turretStats
 @export var spread:float
 @export var shotCount:int
 @export var shotInterval:float
+@export var firepoints:Array[Vector2]
 @export var laser:bool
 @export var shotgun:bool
 
