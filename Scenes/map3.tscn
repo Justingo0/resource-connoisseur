@@ -18,7 +18,7 @@
 [ext_resource type="Resource" uid="uid://b4l7gepg8c448" path="res://Resources/Data/Ores/Quartz.tres" id="10_uld1b"]
 [ext_resource type="Resource" uid="uid://qp4lsbh0gjiw" path="res://Resources/Data/Ores/Fluorite.tres" id="11_vgmqi"]
 [ext_resource type="Resource" uid="uid://di4o2v2cqjeq8" path="res://Resources/Data/Ores/Ruby.tres" id="12_7oxor"]
-[ext_resource type="Resource" uid="uid://djtcu1mn10uq2" path="res://Resources/Data/Wavesets/wavePreset3.tres" id="19_vgmqi"]
+[ext_resource type="Resource" uid="uid://gyqr63873ilp" path="res://Resources/Data/Wavesets/wavePreset3.tres" id="19_vgmqi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbt8x"]
 size = Vector2(60, 60)
@@ -313,9 +313,8 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-989, -743, -925, -984,
 
 [node name="Map" type="Node2D" unique_id=782683000]
 
-[node name="Player" parent="." unique_id=38408725 node_paths=PackedStringArray("main_core") instance=ExtResource("1_uld1b")]
+[node name="Player" parent="." unique_id=38408725 instance=ExtResource("1_uld1b")]
 unique_name_in_owner = true
-main_core = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2104879686]
 unique_name_in_owner = true
