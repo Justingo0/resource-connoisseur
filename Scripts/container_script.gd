@@ -20,6 +20,7 @@ signal inventory_changed(value:int)
 @export var held:bool
 
 func _ready() -> void:
+	GameManager.core_inventory = inventory
 	max_health = health
 
 func get_disabled() -> bool:
