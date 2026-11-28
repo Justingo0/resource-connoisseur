@@ -161,13 +161,14 @@ func _input(event: InputEvent) -> void:
 		if not current_objects.is_empty():
 			on_action_started.emit("placing")
 		
-		var inv = %Home.inventory as Dictionary
+		var inv = %Home.inventory.duplicate() as Dictionary
 		for key in predicted_loss:
 			if inv.keys().has(key):
 				inv[key] -= predicted_loss[key] - building_object_type.buildCosts[key]
 				if inv[key] <= 0:
 					inv.erase(key)
 		predicted_loss = {}
+		%Home.inventory = inv
 		
 		building = false
 		current_action = null
