@@ -25,6 +25,7 @@ projectileLifetime = 0.45
 projectilePierce = 1
 knockAmount = 10
 firingNoise = ExtResource("2_dh6i5")
+volume = -15.0
 icon = ExtResource("3_hqa5q")
 name = "Ballista"
 scene = ExtResource("5_d6k2h")

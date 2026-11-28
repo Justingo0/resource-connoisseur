@@ -27,6 +27,7 @@ projectilePierce = 1
 widthMultiplier = 3.0
 knockAmount = 15
 firingNoise = ExtResource("2_morg2")
+volume = -30.0
 icon = ExtResource("3_n252i")
 name = "Hua-Che"
 scene = ExtResource("5_30u1o")
