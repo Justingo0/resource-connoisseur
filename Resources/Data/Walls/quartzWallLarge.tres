@@ -14,6 +14,6 @@ health = 1400
 buildCosts = {
 "Quartz": 40
 }
-destroy_time = 4.0
+destroy_time = 1.2
 description = "Decent protection from enemy fire"
 metadata/_custom_type_script = "uid://bgxel607vfhi8"

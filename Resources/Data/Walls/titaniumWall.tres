@@ -14,6 +14,6 @@ health = 500
 buildCosts = {
 "Titanium": 10
 }
-destroy_time = 2.0
+destroy_time = 0.4
 description = "Considerable protection from enemy fire"
 metadata/_custom_type_script = "uid://bgxel607vfhi8"

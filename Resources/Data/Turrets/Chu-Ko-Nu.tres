@@ -26,6 +26,7 @@ projectileLifetime = 0.5
 projectilePierce = 1
 knockAmount = 10
 firingNoise = ExtResource("2_o3jqf")
+volume = -30.0
 icon = ExtResource("3_j4g1b")
 name = "Chu-Ko-Nu"
 scene = ExtResource("3_gri2b")

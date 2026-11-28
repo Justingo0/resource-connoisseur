@@ -24,6 +24,7 @@ projectileSpeed = 1300
 projectileLifetime = 0.3
 knockAmount = 6
 firingNoise = ExtResource("2_lgjw4")
+volume = -30.0
 icon = ExtResource("3_4fhvw")
 name = "Blunderbuss"
 scene = ExtResource("5_eofjf")

@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="waveEnemies" format=3 uid="uid://djtcu1mn10uq2"]
+[gd_resource type="Resource" script_class="waveEnemies" format=3 uid="uid://gyqr63873ilp"]
 
-[ext_resource type="Script" uid="uid://sbtvp5qiyinq" path="res://Resources/Managers/waveEnemies.gd" id="1_y7gol"]
+[ext_resource type="Script" uid="uid://sbtvp5qiyinq" path="res://Resources/Managers/waveEnemies.gd" id="1_v1ih5"]
 
 [resource]
-script = ExtResource("1_y7gol")
-waveTimes = [180, 90, 60, 60, 120, 90, 90, 90, 90, 200, 100, 100, 100, 100, 300, 120, 120, 120, 120, 300]
-waves = [[0, 0, 0, 0, 5], [1]]
+script = ExtResource("1_v1ih5")
+waveTimes = [180, 90, 60, 60, 120, 90, 90, 90, 90, 200, 100, 100, 100, 100, 300, 120, 120, 120, 120, 300, 120, 120, 120, 120, 240, 140, 140, 140, 140, 300]
+waves = [[1, 0, 0, 0, 0], [0, 0, 0, 0, 2], [2, 0, 0, 0, 0], [0, 0, 0, 0, 3], [0, 1, 0, 0, 0, 0], [2, 0, 0, 0, 0], [0, 0, 0, 0, 4], [3, 0, 0, 0, 0], [4, 0, 0, 0, 0], [2, 0, 0, 0, 2, 1], [4, 0], [1, 1, 0, 0, 0], [0, 0, 0, 0, 6], [1, 0, 0, 0, 2, 1], [3, 1, 0, 0, 2], [1, 2, 0, 0, 4, 0], [5, 1, 0, 0, 2], [5, 2, 0, 0, 1], [0, 4, 0, 0, 6], [1, 1, 1, 0, 4, 0], [3, 0, 0, 0, 10, 3], [3, 4, 0, 0, 5], [2, 3, 0, 0, 2, 6], [7, 3, 0, 0, 6, 4], [5, 3, 1, 0, 8, 2], [3, 6, 0, 0, 6, 6], [0, 5, 0, 0, 2, 12], [4, 0, 1, 0, 4], [0, 0, 1, 0, 15, 10], [0, 3, 2, 0, 10, 0]]
 metadata/_custom_type_script = "uid://sbtvp5qiyinq"

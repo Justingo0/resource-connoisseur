@@ -25,6 +25,7 @@ projectilePierce = 5
 widthMultiplier = 5.0
 knockAmount = 15
 firingNoise = ExtResource("2_tcff8")
+volume = -10.0
 icon = ExtResource("3_atjs7")
 name = "Lance"
 scene = ExtResource("5_7woc8")

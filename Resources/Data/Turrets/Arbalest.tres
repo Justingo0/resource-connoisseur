@@ -23,6 +23,7 @@ projectileSpeed = 2800
 projectileLifetime = 0.4
 knockAmount = 25
 firingNoise = ExtResource("2_n3akm")
+volume = -30.0
 icon = ExtResource("3_i35kc")
 name = "Arbalest"
 scene = ExtResource("5_i35kc")

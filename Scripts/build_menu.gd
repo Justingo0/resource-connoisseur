@@ -3,6 +3,9 @@ extends Control
 signal startPrematurely
 signal send_announcement(message:String, icon:Texture2D, color:Color)
 
+@onready var soundPlayer = $soundPlayer
+@onready var destroyedSound = load("res://Assets/Sounds/flashbang-gah-dayum.mp3")
+
 @onready var camera = %Camera2D
 @onready var pause_state_sign = $PauseButton/TextureRect
 
@@ -81,6 +84,8 @@ func get_camera() -> Camera2D:
 	return camera
 
 func lose_screen():
+	soundPlayer.stream = destroyedSound
+	soundPlayer.play()
 	for child in get_children():
 		child.visible = false
 	$LoseScreen.visible = true
