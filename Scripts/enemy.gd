@@ -46,6 +46,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	#omg hiii :D
+	if GameManager.time_scale == 0: return
 	reloadTimer += delta*GameManager.time_scale
 
 	if not targets.is_empty() and reloadTimer > reloadSpeed:
