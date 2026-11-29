@@ -3662,7 +3662,6 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lq6r3")
 text = "Next LEvel"
 
 [node name="ReturnToLevel" type="Control" parent="." unique_id=1284017196]
-visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -3697,8 +3696,7 @@ offset_right = 218.0
 offset_bottom = -19.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Return to 
-map selection?"
+text = "Abort mission?"
 label_settings = SubResource("LabelSettings_g5vdn")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -3711,9 +3709,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -286.0
+offset_left = 75.0
 offset_top = 104.0
-offset_right = -71.0
+offset_right = 290.0
 offset_bottom = 167.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -3724,7 +3722,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_njwl4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_eo1vj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_okwr1")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lq6r3")
-text = "continue"
+text = "resume"
 
 [node name="Continue" type="Button" parent="ReturnToLevel" unique_id=1047784289]
 texture_filter = 1
@@ -3734,9 +3732,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 51.0
+offset_left = -280.0
 offset_top = 104.0
-offset_right = 306.0
+offset_right = -69.0
 offset_bottom = 167.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -3747,11 +3745,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_njwl4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_eo1vj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_okwr1")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lq6r3")
-text = "return to menu"
+text = "ABort"
 
 [node name="soundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=12913589]
 stream = ExtResource("78_m26fi")
-bus = &"Sounds"
 
 [connection signal="send_announcement" from="." to="." method="_on_send_announcement"]
 [connection signal="pressed" from="WaveContainer/waveTimer/skipWaveButton" to="." method="_on_skip_wave_button_pressed"]
