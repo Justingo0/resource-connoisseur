@@ -49,6 +49,9 @@ func _input(event: InputEvent) -> void:
 		building_paused = not building_paused
 		action_label.text = "[color={0}][b][C][/b][/color] to pause\n[b][X][/b] to cancel".format(["yellow" if building_paused else "white"])
 
+func _process(delta: float) -> void:
+	pause_state_sign.texture = play_sign if paused else pause_sign
+
 func _on_pause_button_pressed() -> void:
 	paused = not paused
 	GameManager.time_scale = 0 if paused else 1

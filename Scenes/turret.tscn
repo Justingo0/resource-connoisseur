@@ -69,6 +69,7 @@ debug_color = Color(0.606062, 0.532644, 0.28561583, 0.41960785)
 
 [node name="soundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1136597895]
 max_polyphony = 10
+bus = &"Sounds"
 
 [node name="DeathParticle" type="GPUParticles2D" parent="." unique_id=995950953]
 texture_filter = 1
