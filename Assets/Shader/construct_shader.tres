@@ -18,3 +18,4 @@ shader_parameter/edge_color = Color(0, 0.6, 0.6862745, 1)
 shader_parameter/edge_thickness = 0.0400000019
 shader_parameter/outline_color = Color(4.9093364e-06, 0.60164505, 0.68448514, 1)
 shader_parameter/outline_width = 2.0
+shader_parameter/inner_alpha = 0.25

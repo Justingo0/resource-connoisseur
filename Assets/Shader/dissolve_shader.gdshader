@@ -8,6 +8,8 @@ uniform float edge_thickness : hint_range(0.0, 0.5) = 0.1;
 uniform vec4 outline_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform float outline_width : hint_range(0.0, 20.0) = 2.0;
 
+uniform float inner_alpha : hint_range(0.0, 1.0) = 0.549;
+
 void fragment() {
     vec4 main_tex = texture(TEXTURE, UV);
     
@@ -38,7 +40,7 @@ void fragment() {
     float burn_line = edge_mask - alpha_mask;
     
     vec3 final_rgb = mix(base_color.rgb, edge_color.rgb, burn_line);
-    float final_alpha = base_color.a * edge_mask;
+    float final_alpha = base_color.a * mix(inner_alpha, 1.0, edge_mask);
     
     COLOR = vec4(final_rgb, final_alpha);
 }
