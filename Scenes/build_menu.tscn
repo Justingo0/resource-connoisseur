@@ -506,6 +506,19 @@ font_color = Color(1, 1, 1, 0.44400004)
 [sub_resource type="LabelSettings" id="LabelSettings_t5fij"]
 font = ExtResource("2_0dv3k")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liuvp"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 0.43137255)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_right = 6
+corner_detail = 1
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
 bg_color = Color(0, 0, 0, 0.814)
 
@@ -2992,7 +3005,7 @@ grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_visual_only = false
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_nlj0r")
+theme_override_styles/panel = SubResource("StyleBoxFlat_liuvp")
 script = ExtResource("72_l5rai")
 
 [node name="Toggle" type="Button" parent="CoreDisplay" unique_id=1586322776]
