@@ -22,6 +22,8 @@ static var conveyor_frame:int = 0
 static var levels_completed:int = 0
 static var next_scene:String
 
+static var ore_hovered:Area2D
+
 @export var core_inventory:Dictionary = {}:
 	set(new_val):
 		core_inventory = new_val
