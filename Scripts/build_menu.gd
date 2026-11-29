@@ -37,19 +37,22 @@ func _ready() -> void:
 	paused_indicator.visible = false
 	
 	action_panel.visible = false
-	action_label.text = "[color={0}][b][C][/b][/color] to pause\n[b][X][/b] to cancel".format(["white"])
 	camera.on_action_started.connect(func(_lala):
+		action_label.text = "[color={0}][b][{1}][/b][/color] to pause\n[b][{2}][/b] to cancel".format(["white", InputMap.action_get_events("Pause")[0].as_text().trim_suffix(" (Physical)"), InputMap.action_get_events("Cancel")[0].as_text().trim_suffix(" (Physical)")])
 		action_panel.visible = true)
 	camera.on_action_finised.connect(func(_lala):
+		building_paused = false
 		action_panel.visible = false)
+	action_label.text = "[color={0}][b][{1}][/b][/color] to pause\n[b][{2}][/b] to cancel".format(["white", InputMap.action_get_events("Pause")[0].as_text().trim_suffix(" (Physical)"), InputMap.action_get_events("Cancel")[0].as_text().trim_suffix(" (Physical)")])
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Pause") and action_panel.visible:
 		if GameManager.time_scale == 0.0: return
 		building_paused = not building_paused
-		action_label.text = "[color={0}][b][C][/b][/color] to pause\n[b][X][/b] to cancel".format(["yellow" if building_paused else "white"])
+		
+		action_label.text = "[color={0}][b][{1}][/b][/color] to pause\n[b][{2}][/b] to cancel".format(["yellow" if building_paused else "white", InputMap.action_get_events("Pause")[0].as_text().trim_suffix(" (Physical)"), InputMap.action_get_events("Cancel")[0].as_text().trim_suffix(" (Physical)")])
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pause_state_sign.texture = play_sign if paused else pause_sign
 
 func _on_pause_button_pressed() -> void:
