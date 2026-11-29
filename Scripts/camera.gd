@@ -140,6 +140,7 @@ func _input(event: InputEvent) -> void:
 				object.material = null
 				object.modulate = Color.WHITE
 				continue
+		on_action_finised.emit("placing")
 		current_objects.clear()
 	if event.is_action_released("Place"):
 		if object_action == actions.deleting and current_objects.size() > 0: return
@@ -221,24 +222,26 @@ func _physics_process(delta: float) -> void:
 					object.material = dissolve_shader.duplicate()
 				object.material.set_shader_parameter("dissolve_progress", 1-object.destroy_time/object.max_destroy_time)
 				if object.destroy_time == 0.0:
-					var inv = %Home.inventory.duplicate()
-					for cost in object.type.buildCosts.keys():
-						if not inv.has(cost):
-							inv[cost] = 0
-						inv[cost] += object.type.buildCosts[cost]
-					%Home.inventory = inv
+					if use_build_costs:
+						var inv = %Home.inventory.duplicate()
+						for cost in object.type.buildCosts.keys():
+							if not inv.has(cost):
+								inv[cost] = 0
+							inv[cost] += object.type.buildCosts[cost]
+						%Home.inventory = inv
 					object.queue_free()
 					current_objects.erase(object)
 					if current_objects.is_empty():
 						on_action_finised.emit("deleting")
 						predicted_loss = {}
 			else:
-				var inv = %Home.inventory.duplicate()
-				for cost in object.type.buildCosts.keys():
-					if not inv.has(cost):
-						inv[cost] = 0
-					inv[cost] += object.type.buildCosts[cost]
-				%Home.inventory = inv
+				if use_build_costs:
+					var inv = %Home.inventory.duplicate()
+					for cost in object.type.buildCosts.keys():
+						if not inv.has(cost):
+							inv[cost] = 0
+						inv[cost] += object.type.buildCosts[cost]
+					%Home.inventory = inv
 				object.queue_free()
 				current_objects.erase(object)
 				if current_objects.is_empty():
@@ -252,12 +255,13 @@ func _physics_process(delta: float) -> void:
 				object.material.set_shader_parameter("dissolve_progress", 1-object.destroy_time/object.max_destroy_time)
 				if object.destroy_time == object.max_destroy_time:
 					#object.held = false
-					var inv = %Home.inventory.duplicate()
-					for cost in object.type.buildCosts.keys():
-						inv[cost] -= object.type.buildCosts[cost]
-						if inv[cost] <= 0:
-							inv.erase(cost)
-					%Home.inventory = inv
+					if use_build_costs:
+						var inv = %Home.inventory.duplicate()
+						for cost in object.type.buildCosts.keys():
+							inv[cost] -= object.type.buildCosts[cost]
+							if inv[cost] <= 0:
+								inv.erase(cost)
+						%Home.inventory = inv
 					object.modulate = Color.from_rgba8(255, 255, 255, 255)
 					object.material = null
 					current_objects.erase(object)
@@ -265,12 +269,13 @@ func _physics_process(delta: float) -> void:
 						on_action_finised.emit("placing")
 						predicted_loss = {}
 			else:
-				var inv = %Home.inventory.duplicate()
-				for cost in object.type.buildCosts.keys():
-					inv[cost] -= object.type.buildCosts[cost]
-					if inv[cost] <= 0:
-						inv.erase(cost)
-				%Home.inventory = inv
+				if use_build_costs:
+					var inv = %Home.inventory.duplicate()
+					for cost in object.type.buildCosts.keys():
+						inv[cost] -= object.type.buildCosts[cost]
+						if inv[cost] <= 0:
+							inv.erase(cost)
+					%Home.inventory = inv
 				object.modulate = Color.from_rgba8(255, 255, 255, 255)
 				object.material = null
 				current_objects.erase(object)
