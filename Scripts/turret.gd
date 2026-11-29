@@ -109,8 +109,10 @@ func shoot():
 	if !inventory.keys().is_empty():
 		if inventory[inventory.keys()[0]] >= inputItem.values()[0]:
 			inventory[inventory.keys()[0]] = inventory[inventory.keys()[0]] - inputItem.values()[0]
+			inventory[inventory.keys()[0]] = snappedf(inventory[inventory.keys()[0]], 0.1)
 			if inventory[inventory.keys()[0]] <= 0:
 				inventory.erase(inventory.keys()[0])
+			inventory = inventory
 		else:
 			return
 	else:
