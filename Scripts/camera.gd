@@ -82,9 +82,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			dragging = false
 			current_action = null
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoom = clamp(zoom + Vector2(ZOOM_SPEED, ZOOM_SPEED), Vector2(MIN_ZOOM, MIN_ZOOM), Vector2(MAX_ZOOM, MAX_ZOOM))
+			var zoom_value = clamp(zoom + Vector2(ZOOM_SPEED, ZOOM_SPEED), Vector2(MIN_ZOOM, MIN_ZOOM), Vector2(MAX_ZOOM, MAX_ZOOM))
+			create_tween().tween_property(self,  "zoom", zoom_value, 0.06)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			zoom = clamp(zoom - Vector2(ZOOM_SPEED, ZOOM_SPEED), Vector2(MIN_ZOOM, MIN_ZOOM), Vector2(MAX_ZOOM, MAX_ZOOM))
+			var zoom_value = clamp(zoom - Vector2(ZOOM_SPEED, ZOOM_SPEED), Vector2(MIN_ZOOM, MIN_ZOOM), Vector2(MAX_ZOOM, MAX_ZOOM))
+			create_tween().tween_property(self,  "zoom", zoom_value, 0.06)
 	elif event is InputEventMouseMotion:
 		if dragging:
 			pass
