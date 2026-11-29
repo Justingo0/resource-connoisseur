@@ -133,23 +133,13 @@ func _input(event: InputEvent) -> void:
 		if current_objects.is_empty(): return
 		if object_action == actions.placing:
 			for object in current_objects:
-				#if object_action == actions.placing:
-					#object.destroy_time = object.max_destroy_time
-					#object.material = null
-					#object.modulate = Color.WHITE
-					#continue
 				object.queue_free()
 		elif object_action == actions.deleting:
 			for object in current_objects:
-				#if object_action == actions.placing:
 				object.destroy_time = object.max_destroy_time
 				object.material = null
 				object.modulate = Color.WHITE
 				continue
-		#if interacting_object:
-			#interacting_object.destroy_time = interacting_object.max_destroy_time
-			#interacting_object.material = null
-			#interacting_object.modulate = Color.WHITE
 		current_objects.clear()
 	if event.is_action_released("Place"):
 		if object_action == actions.deleting and current_objects.size() > 0: return
@@ -161,14 +151,13 @@ func _input(event: InputEvent) -> void:
 		if not current_objects.is_empty():
 			on_action_started.emit("placing")
 		
-		var inv = %Home.inventory.duplicate() as Dictionary
-		for key in predicted_loss:
-			if inv.keys().has(key):
-				inv[key] -= predicted_loss[key] - building_object_type.buildCosts[key]
-				if inv[key] <= 0:
-					inv.erase(key)
-		predicted_loss = {}
-		%Home.inventory = inv
+		#var inv = %Home.inventory.duplicate()
+		#for key in predicted_loss:
+			#inv[key] -= predicted_loss[key] - building_object_type.buildCosts[key]
+			#predicted_loss[key] -= building_object_type.buildCosts[key]
+			#if inv[key] <= 0:
+				#inv.erase(key)
+		#%Home.inventory = inv
 		
 		building = false
 		current_action = null
@@ -232,15 +221,29 @@ func _physics_process(delta: float) -> void:
 					object.material = dissolve_shader.duplicate()
 				object.material.set_shader_parameter("dissolve_progress", 1-object.destroy_time/object.max_destroy_time)
 				if object.destroy_time == 0.0:
+					var inv = %Home.inventory.duplicate()
+					for cost in object.type.buildCosts.keys():
+						if not inv.has(cost):
+							inv[cost] = 0
+						inv[cost] += object.type.buildCosts[cost]
+					%Home.inventory = inv
 					object.queue_free()
 					current_objects.erase(object)
 					if current_objects.is_empty():
 						on_action_finised.emit("deleting")
+						predicted_loss = {}
 			else:
+				var inv = %Home.inventory.duplicate()
+				for cost in object.type.buildCosts.keys():
+					if not inv.has(cost):
+						inv[cost] = 0
+					inv[cost] += object.type.buildCosts[cost]
+				%Home.inventory = inv
 				object.queue_free()
 				current_objects.erase(object)
 				if current_objects.is_empty():
 					on_action_finised.emit("deleting")
+					predicted_loss = {}
 		elif object_action == actions.placing:
 			if "destroy_time" in object:
 				object.destroy_time = min(object.destroy_time + delta*GameManager.time_scale*speed, object.max_destroy_time)
@@ -249,18 +252,31 @@ func _physics_process(delta: float) -> void:
 				object.material.set_shader_parameter("dissolve_progress", 1-object.destroy_time/object.max_destroy_time)
 				if object.destroy_time == object.max_destroy_time:
 					#object.held = false
+					var inv = %Home.inventory.duplicate()
+					for cost in object.type.buildCosts.keys():
+						inv[cost] -= object.type.buildCosts[cost]
+						if inv[cost] <= 0:
+							inv.erase(cost)
+					%Home.inventory = inv
 					object.modulate = Color.from_rgba8(255, 255, 255, 255)
 					object.material = null
 					current_objects.erase(object)
 					if current_objects.is_empty():
 						on_action_finised.emit("placing")
+						predicted_loss = {}
 			else:
-				#object.held = false
+				var inv = %Home.inventory.duplicate()
+				for cost in object.type.buildCosts.keys():
+					inv[cost] -= object.type.buildCosts[cost]
+					if inv[cost] <= 0:
+						inv.erase(cost)
+				%Home.inventory = inv
 				object.modulate = Color.from_rgba8(255, 255, 255, 255)
 				object.material = null
 				current_objects.erase(object)
 				if current_objects.is_empty():
 					on_action_finised.emit("placing")
+					predicted_loss = {}
 
 func keyboard_movement(delta):
 	var moveVector = Input.get_vector("leftButton", "rightButton", "upButton", "downButton")

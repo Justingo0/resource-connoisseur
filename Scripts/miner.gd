@@ -6,6 +6,8 @@ extends Area2D
 @export var max_health:int
 @export var health = 200 
 
+@export var type:minerStats
+
 var oreCount = 0
 var mineTime = 0
 var time = 0

@@ -7,6 +7,8 @@ extends Area2D
 @onready var conveyor_body = $Body
 @onready var death_particle = $DeathParticle
 
+@export var type:conveyorStats
+
 var SPEED:float = 300
 
 @export var max_destroy_time:float
