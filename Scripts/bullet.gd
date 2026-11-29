@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var despawn = $Despawn
+
 @export var enemyBullet:bool
 @export var widthMultiplier:float
 @export var knockAmount:int
@@ -15,10 +17,14 @@ var oneShot = false
 var forwardDirection:Vector2
 
 func _ready() -> void:
-	await get_tree().create_timer(projectileLifetime).timeout
-	queue_free()
+	despawn.wait_time = projectileLifetime
+	despawn.start()
 
 func _physics_process(delta: float) -> void:
+	if GameManager.time_scale == 0:
+		despawn.paused = true
+	else:
+		despawn.paused = false
 	forwardDirection = Vector2.from_angle(rotation)
 	if laser == true:
 		scale.x = projectileSpeed * projectileLifetime / 20
@@ -27,7 +33,7 @@ func _physics_process(delta: float) -> void:
 			global_position += forwardDirection * range * 32
 			oneShot = true
 	else:
-		global_position += forwardDirection * projectileSpeed * delta
+		global_position += forwardDirection * projectileSpeed * delta * GameManager.time_scale
 
 func _on_area_entered(area: Area2D) -> void:
 	if(enemyBullet and area.is_in_group("Block")):
@@ -43,3 +49,6 @@ func _on_body_entered(body: Node2D) -> void:
 		projectilePierce -= 1
 		if projectilePierce < 0:
 			queue_free()
+
+func _on_despawn_timeout() -> void:
+	queue_free()

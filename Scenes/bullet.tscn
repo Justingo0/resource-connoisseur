@@ -20,5 +20,9 @@ texture = ExtResource("2_oduel")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961684313]
 shape = SubResource("RectangleShape2D_sar82")
 
+[node name="Despawn" type="Timer" parent="." unique_id=1911063963]
+one_shot = true
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Despawn" to="." method="_on_despawn_timeout"]
