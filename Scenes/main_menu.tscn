@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bwjobe61x5l6w" path="res://Assets/UI/RCLogoBasic.png" id="3_n45e2"]
 [ext_resource type="FontFile" uid="uid://bxvbmimhusou1" path="res://Assets/UI/Square.ttf" id="5_n45e2"]
 [ext_resource type="Script" uid="uid://c6jcny7pne40q" path="res://Scripts/UserInterface/action_button.gd" id="6_opfnp"]
+[ext_resource type="Script" uid="uid://bm1lnnk3ectdo" path="res://Scenes/cancel.gd" id="9_16hvj"]
+[ext_resource type="Texture2D" uid="uid://bucp40lgcrvsb" path="res://Assets/UI/TabsIcons/X.png" id="10_vr1f0"]
+[ext_resource type="Script" uid="uid://cj0ssamkxcsea" path="res://Scripts/UserInterface/set_keybind.gd" id="11_vr1f0"]
 
 [sub_resource type="Animation" id="Animation_cp0ys"]
 length = 0.001
@@ -124,6 +127,34 @@ corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 corner_detail = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1dhk"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 0.43137255)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1dhk"]
+font = ExtResource("5_n45e2")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_p7o00"]
+font = ExtResource("5_n45e2")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_vr1f0"]
+font = ExtResource("5_n45e2")
+font_size = 43
+
 [node name="Main Menu" type="Control" unique_id=1688305098]
 layout_mode = 3
 anchors_preset = 15
@@ -164,7 +195,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pj23d")
 
-[node name="Gear3" type="TextureRect" parent="." unique_id=6068396]
+[node name="Main" type="Control" parent="." unique_id=608730022]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gear3" type="TextureRect" parent="Main" unique_id=6068396]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,7 +222,7 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_n45e2")
 
-[node name="Gear4" type="TextureRect" parent="." unique_id=814767025]
+[node name="Gear4" type="TextureRect" parent="Main" unique_id=814767025]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -202,7 +241,7 @@ stretch_mode = 5
 script = ExtResource("2_n45e2")
 direction = 1
 
-[node name="Gear5" type="TextureRect" parent="." unique_id=1314629069]
+[node name="Gear5" type="TextureRect" parent="Main" unique_id=1314629069]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -222,7 +261,7 @@ stretch_mode = 5
 script = ExtResource("2_n45e2")
 speed = 1.4
 
-[node name="Logo" type="Control" parent="." unique_id=1471873699]
+[node name="Logo" type="Control" parent="Main" unique_id=1471873699]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -235,7 +274,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Gear1" type="TextureRect" parent="Logo" unique_id=1634269905]
+[node name="Gear1" type="TextureRect" parent="Main/Logo" unique_id=1634269905]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -253,7 +292,7 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_n45e2")
 
-[node name="Gear2" type="TextureRect" parent="Logo" unique_id=425563383]
+[node name="Gear2" type="TextureRect" parent="Main/Logo" unique_id=425563383]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -274,7 +313,7 @@ script = ExtResource("2_n45e2")
 direction = 1
 speed = 1.3
 
-[node name="LogoTexture" type="TextureRect" parent="Logo" unique_id=1686471403]
+[node name="LogoTexture" type="TextureRect" parent="Main/Logo" unique_id=1686471403]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -290,7 +329,7 @@ texture = ExtResource("3_n45e2")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1815876131]
+[node name="ButtonsContainer" type="VBoxContainer" parent="Main" unique_id=1815876131]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -306,7 +345,7 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 23
 
-[node name="Play" type="Button" parent="ButtonsContainer" unique_id=461400873]
+[node name="Play" type="Button" parent="Main/ButtonsContainer" unique_id=461400873]
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -329,7 +368,7 @@ autowrap_mode = 3
 clip_text = true
 script = ExtResource("6_opfnp")
 
-[node name="Settings" type="Button" parent="ButtonsContainer" unique_id=747446054]
+[node name="Settings" type="Button" parent="Main/ButtonsContainer" unique_id=747446054]
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -346,13 +385,12 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_n45e2")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_opfnp")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_p7o00")
 theme_override_styles/focus = SubResource("StyleBoxFlat_cp0ys")
-toggle_mode = true
 text = "Settings"
 autowrap_mode = 3
 clip_text = true
 script = ExtResource("6_opfnp")
 
-[node name="Quit" type="Button" parent="ButtonsContainer" unique_id=335278805]
+[node name="Quit" type="Button" parent="Main/ButtonsContainer" unique_id=335278805]
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -374,3 +412,278 @@ text = "quit"
 autowrap_mode = 3
 clip_text = true
 script = ExtResource("6_opfnp")
+
+[node name="Settings" type="Control" parent="." unique_id=197647085]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cancel" type="Button" parent="Settings" unique_id=1145126989 node_paths=PackedStringArray("show_node", "hide_node")]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 22.0
+offset_right = 336.0
+offset_bottom = 62.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+script = ExtResource("9_16hvj")
+show_node = NodePath("../../Main")
+hide_node = NodePath("..")
+
+[node name="TextureRect" type="TextureRect" parent="Settings/Cancel" unique_id=1557714870]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = -7.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_vr1f0")
+
+[node name="Keybinds" type="VBoxContainer" parent="Settings" unique_id=1683691811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 341.0
+offset_top = 105.0
+offset_right = -341.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Settings/Keybinds" unique_id=71643255]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Keybinds"
+label_settings = SubResource("LabelSettings_t1dhk")
+vertical_alignment = 1
+
+[node name="Left" type="HBoxContainer" parent="Settings/Keybinds" unique_id=1139239725]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("11_vr1f0")
+action_name = "leftButton"
+
+[node name="Label" type="Label" parent="Settings/Keybinds/Left" unique_id=642719242]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Left"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Input" type="Button" parent="Settings/Keybinds/Left" unique_id=1816185857]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+text = "A"
+
+[node name="Right" type="HBoxContainer" parent="Settings/Keybinds" unique_id=1343929842]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("11_vr1f0")
+action_name = "rightButton"
+
+[node name="Label" type="Label" parent="Settings/Keybinds/Right" unique_id=21058920]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Right"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Input" type="Button" parent="Settings/Keybinds/Right" unique_id=1760849717]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+text = "D"
+
+[node name="Up" type="HBoxContainer" parent="Settings/Keybinds" unique_id=1478185952]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("11_vr1f0")
+action_name = "upButton"
+
+[node name="Label" type="Label" parent="Settings/Keybinds/Up" unique_id=1851977663]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Up"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Input" type="Button" parent="Settings/Keybinds/Up" unique_id=1292063515]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+text = "W"
+
+[node name="Down" type="HBoxContainer" parent="Settings/Keybinds" unique_id=1728085258]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("11_vr1f0")
+action_name = "downButton"
+
+[node name="Label" type="Label" parent="Settings/Keybinds/Down" unique_id=498558732]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Down"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Input" type="Button" parent="Settings/Keybinds/Down" unique_id=770739116]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+text = "S"
+
+[node name="Label2" type="Label" parent="Settings/Keybinds" unique_id=1995328309]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "building"
+label_settings = SubResource("LabelSettings_t1dhk")
+vertical_alignment = 1
+
+[node name="Pause" type="HBoxContainer" parent="Settings/Keybinds" unique_id=105804971]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("11_vr1f0")
+action_name = "Cancel"
+
+[node name="Label" type="Label" parent="Settings/Keybinds/Pause" unique_id=1486738936]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Pause"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Input" type="Button" parent="Settings/Keybinds/Pause" unique_id=1690252305]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+text = "S"
+
+[node name="Cancel" type="HBoxContainer" parent="Settings/Keybinds" unique_id=220481132]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("11_vr1f0")
+action_name = "Pause"
+
+[node name="Label" type="Label" parent="Settings/Keybinds/Cancel" unique_id=819979604]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Cancel"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Input" type="Button" parent="Settings/Keybinds/Cancel" unique_id=118657331]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t1dhk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_t1dhk")
+text = "S"
+
+[node name="Label" type="Label" parent="Settings" unique_id=2002399243]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.0
+offset_top = 19.0
+offset_right = 92.0
+offset_bottom = 65.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 3.08
+text = "Settings"
+label_settings = SubResource("LabelSettings_vr1f0")
+horizontal_alignment = 1
+vertical_alignment = 1

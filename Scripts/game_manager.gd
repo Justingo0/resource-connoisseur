@@ -8,6 +8,7 @@ signal screen_shake(duration:float, magnitude:float)
 
 # Loaded Values
 static var times_logged:int = 0
+static var saved_keybinds:Dictionary = {"leftButton":"A", "rightButton":"D", "upButton":"W", "downButton":"S", "Pause":"C", "Cancel":"X"}
 
 # Game Values
 static var tutorial_mode:bool = false

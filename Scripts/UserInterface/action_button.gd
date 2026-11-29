@@ -16,7 +16,8 @@ func play():
 	get_tree().change_scene_to_file("res://Scenes/loading_screen.tscn")
 
 func settings():
-	print("OH SO YOU WANT TO CHANGE SETTINGS!?!?!?")
+	$"../..".visible = false
+	$"../../../Settings".visible = true
 
 func quit():
 	get_tree().quit()
