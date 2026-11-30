@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dowkrufv23wfg" path="res://Assets/groundT1.png" id="2_287tu"]
 [ext_resource type="Texture2D" uid="uid://0l7c2pym3i4r" path="res://Assets/VFX/Smoke.png" id="2_afpow"]
 [ext_resource type="Script" uid="uid://bxyohgxvyajcn" path="res://Scripts/kill_particle.gd" id="3_287tu"]
+[ext_resource type="AudioStream" uid="uid://dy1lukcn542ub" path="res://Assets/Sounds/Hua-Che.mp3" id="5_0830c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mdv8j"]
 radius = 45.254833
@@ -128,6 +129,12 @@ explosiveness = 1.0
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p7o00")
 script = ExtResource("3_287tu")
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=399010730]
+stream = ExtResource("5_0830c")
+volume_db = -11.855
+max_polyphony = 5
+bus = &"Sounds"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
