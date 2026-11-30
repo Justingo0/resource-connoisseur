@@ -130,6 +130,7 @@ func shoot():
 		bulletClone.widthMultiplier = widthMultiplier
 		bulletClone.knockAmount = knockAmount
 		bulletClone.enemyBullet = true
+		$FireSound.play()
 		get_tree().current_scene.add_child(bulletClone)
 
 func pointAtEnemy(angle: float) -> void:

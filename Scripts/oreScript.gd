@@ -24,7 +24,6 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_area_exited(area: Area2D) -> void:
 	if area.name == "DeleteCursor":
-		if Input.get_current_cursor_shape() == Input.CURSOR_DRAG:
-			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		if GameManager.ore_hovered == self:
 			GameManager.ore_hovered = null
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
