@@ -6,6 +6,19 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_pfrxy"]
 radius = 307.02606
 
+[sub_resource type="Gradient" id="Gradient_mdv8j"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wew43"]
+gradient = SubResource("Gradient_mdv8j")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8958333, 0.15104167)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pj23d"]
+texture = SubResource("GradientTexture2D_wew43")
+
 [node name="Spawner" type="Area2D" unique_id=263560184]
 script = ExtResource("1_mdv8j")
 
@@ -17,5 +30,19 @@ visible = false
 texture = ExtResource("2_xhbpr")
 
 [node name="WaveSpawning" type="Timer" parent="." unique_id=1456084966]
+
+[node name="Panel" type="Panel" parent="." unique_id=592047322]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -515.0
+offset_top = -515.0
+offset_right = 515.0
+offset_bottom = 515.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pj23d")
 
 [connection signal="timeout" from="WaveSpawning" to="." method="_on_wave_spawning_timeout"]
