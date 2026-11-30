@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bw1ed5q5wtwfw" path="res://Assets/UI/TabsIcons/CheckMark.png" id="7_oto5v"]
 [ext_resource type="Texture2D" uid="uid://ddqu7sltur8r5" path="res://Assets/UI/MapScreenshots/Map3.png" id="10_auv11"]
 [ext_resource type="Script" uid="uid://bjs2q4u4nx1lk" path="res://Scripts/UserInterface/return_button.gd" id="10_bivqt"]
-[ext_resource type="Texture2D" uid="uid://bucp40lgcrvsb" path="res://Assets/UI/TabsIcons/X.png" id="11_auv11"]
+[ext_resource type="Texture2D" uid="uid://jnahkoccb1fj" path="res://Assets/UI/TabsIcons/Arrow.png" id="12_auv11"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_p7o00"]
 font = ExtResource("4_b8t80")
@@ -601,10 +601,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 7.0
-offset_top = 7.0
-offset_right = -7.0
-offset_bottom = -7.0
+offset_left = 31.156631
+offset_top = 5.8433685
+offset_right = 19.469894
+offset_bottom = -5.8433685
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("11_auv11")
+rotation = 1.5707964
+texture = ExtResource("12_auv11")
