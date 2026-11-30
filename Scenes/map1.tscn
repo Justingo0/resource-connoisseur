@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://dgm2kk4dx1chq" path="res://Assets/FloorTileset.png" id="1_xgpx1"]
 [ext_resource type="Texture2D" uid="uid://tynngbbimgp5" path="res://Assets/Tile.png" id="2_0650q"]
 [ext_resource type="Script" uid="uid://dxbsch1ssmkrg" path="res://Scripts/camera.gd" id="2_qakiw"]
+[ext_resource type="AudioStream" uid="uid://du8ldm72icwai" path="res://Assets/Sounds/Building.mp3" id="3_8hrow"]
 [ext_resource type="PackedScene" uid="uid://3lhr0h1b5ej" path="res://Scenes/home.tscn" id="3_o5k6n"]
 [ext_resource type="Texture2D" uid="uid://dtjqfgqfvwe21" path="res://Assets/EnvironmentWall.png" id="3_rxi31"]
 [ext_resource type="FontFile" uid="uid://bxvbmimhusou1" path="res://Assets/UI/Square.ttf" id="4_8hrow"]
 [ext_resource type="Texture2D" uid="uid://dbp455hvivxaj" path="res://Assets/World/Placeholder.png" id="4_73eik"]
+[ext_resource type="AudioStream" uid="uid://bjadpnflirl7i" path="res://Assets/Sounds/PlacingSound.mp3" id="4_wijmg"]
 [ext_resource type="PackedScene" uid="uid://cbeydmwbdnvel" path="res://Scenes/rubyOre.tscn" id="5_vcux0"]
 [ext_resource type="PackedScene" uid="uid://cvbrs641igcdw" path="res://Scenes/build_menu.tscn" id="5_wijmg"]
 [ext_resource type="Resource" uid="uid://m74ijmtebdjw" path="res://Resources/Data/Ores/Coal.tres" id="6_gg3vl"]
@@ -313,9 +315,8 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(1024, -3712, 896, -3840
 
 [node name="Map" type="Node2D" unique_id=782683000]
 
-[node name="Player" parent="." unique_id=38408725 node_paths=PackedStringArray("main_core") instance=ExtResource("1_ngqs7")]
+[node name="Player" parent="." unique_id=38408725 instance=ExtResource("1_ngqs7")]
 unique_name_in_owner = true
-main_core = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=964311580]
 unique_name_in_owner = true
@@ -327,7 +328,6 @@ limit_bottom = 874
 limit_smoothed = true
 position_smoothing_enabled = true
 script = ExtResource("2_qakiw")
-use_build_costs = false
 
 [node name="BuildCursor" type="Node2D" parent="Player/Camera2D" unique_id=1214035180]
 modulate = Color(1, 1, 1, 0.41960785)
@@ -351,6 +351,15 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Camera2D/DeleteCursor/MineCursor" unique_id=1578682094]
 shape = SubResource("RectangleShape2D_5lhh4")
+
+[node name="Building" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=119699512]
+stream = ExtResource("3_8hrow")
+volume_db = -13.481
+bus = &"Sounds"
+
+[node name="Placing" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=2103016271]
+stream = ExtResource("4_wijmg")
+bus = &"Sounds"
 
 [node name="Home" parent="." unique_id=280351326 groups=["Core", "Unbreakable"] instance=ExtResource("3_o5k6n")]
 unique_name_in_owner = true
@@ -429,7 +438,6 @@ anchor_left = 1.0
 anchor_top = 1.0
 grow_horizontal = 0
 grow_vertical = 0
-tutorial_mode = false
 starting_step = 0
 
 [node name="tiles" type="TileMapLayer" parent="." unique_id=1242806979]

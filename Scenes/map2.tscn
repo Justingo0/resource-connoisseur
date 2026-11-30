@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://dxbsch1ssmkrg" path="res://Scripts/camera.gd" id="2_3vcwm"]
 [ext_resource type="Texture2D" uid="uid://tynngbbimgp5" path="res://Assets/Tile.png" id="2_henqf"]
 [ext_resource type="PackedScene" uid="uid://3lhr0h1b5ej" path="res://Scenes/home.tscn" id="3_g1h0t"]
+[ext_resource type="AudioStream" uid="uid://du8ldm72icwai" path="res://Assets/Sounds/Building.mp3" id="3_rjj4s"]
 [ext_resource type="Texture2D" uid="uid://dtjqfgqfvwe21" path="res://Assets/EnvironmentWall.png" id="3_v28fx"]
+[ext_resource type="AudioStream" uid="uid://bjadpnflirl7i" path="res://Assets/Sounds/PlacingSound.mp3" id="4_grsgd"]
 [ext_resource type="FontFile" uid="uid://bxvbmimhusou1" path="res://Assets/UI/Square.ttf" id="4_rjj4s"]
 [ext_resource type="Texture2D" uid="uid://dbp455hvivxaj" path="res://Assets/World/Placeholder.png" id="4_wesmn"]
 [ext_resource type="PackedScene" uid="uid://cvbrs641igcdw" path="res://Scenes/build_menu.tscn" id="5_grsgd"]
@@ -325,7 +327,6 @@ limit_bottom = 6194
 limit_smoothed = true
 position_smoothing_enabled = true
 script = ExtResource("2_3vcwm")
-use_build_costs = false
 
 [node name="BuildCursor" type="Node2D" parent="Player/Camera2D" unique_id=680136091]
 modulate = Color(1, 1, 1, 0.41960785)
@@ -349,6 +350,15 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Camera2D/DeleteCursor/MineCursor" unique_id=592898405]
 shape = SubResource("RectangleShape2D_7sece")
+
+[node name="Building" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=86439790]
+stream = ExtResource("3_rjj4s")
+volume_db = -13.481
+bus = &"Sounds"
+
+[node name="Placing" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=915633999]
+stream = ExtResource("4_grsgd")
+bus = &"Sounds"
 
 [node name="Home" parent="." unique_id=280351326 groups=["Core", "Unbreakable"] instance=ExtResource("3_g1h0t")]
 unique_name_in_owner = true
