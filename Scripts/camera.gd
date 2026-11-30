@@ -143,6 +143,7 @@ func _input(event: InputEvent) -> void:
 				object.modulate = Color.WHITE
 				continue
 		on_action_finised.emit("placing")
+		$Building.stop()
 		current_objects.clear()
 	if event.is_action_released("Place"):
 		if object_action == actions.deleting and current_objects.size() > 0: return
@@ -153,6 +154,8 @@ func _input(event: InputEvent) -> void:
 		object_action = actions.placing
 		if not current_objects.is_empty():
 			on_action_started.emit("placing")
+			if $Building.playing != true:
+				$Building.play()
 		
 		#var inv = %Home.inventory.duplicate()
 		#for key in predicted_loss:
@@ -173,6 +176,7 @@ func _input(event: InputEvent) -> void:
 		object_action = actions.deleting
 		if not current_objects.is_empty():
 			on_action_started.emit("deleting")
+			
 		
 		building = false
 		current_action = null
@@ -236,6 +240,7 @@ func _physics_process(delta: float) -> void:
 					if current_objects.is_empty():
 						on_action_finised.emit("deleting")
 						predicted_loss = {}
+						$Building.stop()
 			else:
 				if use_build_costs:
 					var inv = %Home.inventory.duplicate()
@@ -249,6 +254,7 @@ func _physics_process(delta: float) -> void:
 				if current_objects.is_empty():
 					on_action_finised.emit("deleting")
 					predicted_loss = {}
+					$Building.stop()
 		elif object_action == actions.placing:
 			if "destroy_time" in object:
 				object.destroy_time = min(object.destroy_time + delta*GameManager.time_scale*speed, object.max_destroy_time)
@@ -270,6 +276,7 @@ func _physics_process(delta: float) -> void:
 					if current_objects.is_empty():
 						on_action_finised.emit("placing")
 						predicted_loss = {}
+						$Building.stop()
 			else:
 				if use_build_costs:
 					var inv = %Home.inventory.duplicate()
@@ -284,6 +291,7 @@ func _physics_process(delta: float) -> void:
 				if current_objects.is_empty():
 					on_action_finised.emit("placing")
 					predicted_loss = {}
+					$Building.stop()
 
 func keyboard_movement(delta):
 	var moveVector = Input.get_vector("leftButton", "rightButton", "upButton", "downButton")
@@ -367,6 +375,8 @@ func place(object:PackedScene):
 		if not deleting.is_empty():
 			deleting[0].queue_free()
 	
+	$Placing.play()
+	
 	if "type" in placed_object:
 		placed_object.type = building_object_type
 	
@@ -399,6 +409,8 @@ func delete():
 		var deleting_object = objects[0]
 		if deleting_object and deleting_object.is_in_group("Block") and deleting_object.held == false and not deleting_object.is_in_group("Unbreakable"):
 			if deleting_object in deleting_objects or deleting_object in current_objects: return
+			if $Building.playing != true:
+				$Building.play()
 			deleting_object.destroy_time = deleting_object.max_destroy_time
 			deleting_object.material = dissolve_shader.duplicate()
 			deleting_objects.append(deleting_object)
