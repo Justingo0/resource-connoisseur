@@ -3662,6 +3662,7 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lq6r3")
 text = "Next LEvel"
 
 [node name="ReturnToLevel" type="Control" parent="." unique_id=1284017196]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
