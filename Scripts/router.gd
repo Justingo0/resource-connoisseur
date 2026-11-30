@@ -11,7 +11,7 @@ signal inventory_changed(value:int)
 
 @onready var output_timer = $OutputTimer
 
-@export var type:conveyorStats
+@export var type:blockStats
 
 @export var inventory = {}:
 	set(new_val):
